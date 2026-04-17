@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中铁一局新运工程有限公司｜公文写作助手</title>
+  <meta name="description" content="面向中铁一局新运工程有限公司场景的简洁版公文写作助手静态网站。" />
+  <link rel="icon" type="image/svg+xml" href="crec-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="crec-logo.png" alt="中铁一局新运工程有限公司标识" class="brand-logo" />
+        <div>
+          <div class="brand-name">中铁一局新运工程有限公司</div>
+          <div class="brand-subtitle">公文写作助手（演示版）</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-btn" id="fillDemoBtn">填充示例</button>
+        <button class="ghost-btn" id="clearBtn">清空</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel input-panel">
+        <div class="panel-title-wrap">
+          <h1>一键生成常用公文初稿</h1>
+          <p>输入需求，选择文种，生成符合企业常见写作逻辑的基础文本。</p>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>文种类型</span>
+            <select id="docType">
+              <option value="通知">通知</option>
+              <option value="会议纪要">会议纪要</option>
+              <option value="汇报材料">汇报材料</option>
+              <option value="整改回复">整改回复</option>
+              <option value="讲话稿">讲话稿</option>
+              <option value="宣传稿">宣传稿</option>
+            </select>
+          </label>
+
+          <label>
+            <span>适用场景</span>
+            <input id="scene" type="text" placeholder="如：月度安全例会、节前检查、党支部集中学习" />
+          </label>
+
+          <label>
+            <span>发文对象 / 受众</span>
+            <input id="audience" type="text" placeholder="如：各部室、各架子队、全体党员" />
+          </label>
+
+          <label>
+            <span>篇幅要求</span>
+            <select id="length">
+              <option value="精简版">精简版</option>
+              <option value="标准版" selected>标准版</option>
+              <option value="详细版">详细版</option>
+            </select>
+          </label>
+
+          <label>
+            <span>语气风格</span>
+            <select id="tone">
+              <option value="正式规范" selected>正式规范</option>
+              <option value="严谨务实">严谨务实</option>
+              <option value="简洁明快">简洁明快</option>
+              <option value="宣传报道化">宣传报道化</option>
+            </select>
+          </label>
+
+          <label>
+            <span>落款单位</span>
+            <input id="signature" type="text" value="中铁一局新运工程有限公司" />
+          </label>
+        </div>
+
+        <label class="full-width">
+          <span>核心需求描述</span>
+          <textarea id="promptInput" rows="10" placeholder="请写清楚：要写什么、用于什么场景、重点体现什么、有哪些硬要求。
+例如：写一篇诸城梁场4月份月度安全生产例会通知，突出复工复产、安全责任落实、红线迎检，语言正式，适合内部下发。"></textarea>
+        </label>
+
+        <label class="full-width">
+          <span>关键词 / 必带表述</span>
+          <input id="keywords" type="text" placeholder="如：复工复产、安全责任、红线迎检、隐患排查、闭环整改" />
+        </label>
+
+        <div class="switch-grid">
+          <label class="switch-item"><input id="autoTitle" type="checkbox" checked /> 自动生成标题</label>
+          <label class="switch-item"><input id="useSections" type="checkbox" checked /> 生成结构化小标题</label>
+          <label class="switch-item"><input id="companyStyle" type="checkbox" checked /> 强化企业公文语气</label>
+          <label class="switch-item"><input id="appendFooter" type="checkbox" checked /> 附带落款和日期</label>
+        </div>
+
+        <div class="cta-row">
+          <button class="primary-btn" id="generateBtn">生成初稿</button>
+          <button class="secondary-btn" id="formalBtn">改得更正式</button>
+          <button class="secondary-btn" id="compressBtn">压缩精简</button>
+          <button class="secondary-btn" id="expandBtn">扩充细化</button>
+        </div>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="output-header">
+          <div>
+            <h2>生成结果</h2>
+            <p>可直接复制、下载，再根据具体业务情况做二次修改。</p>
+          </div>
+          <div class="output-actions">
+            <button class="ghost-btn" id="copyBtn">复制内容</button>
+            <button class="ghost-btn" id="downloadBtn">下载 TXT</button>
+          </div>
+        </div>
+
+        <div class="meta-cards">
+          <div class="meta-card">
+            <div class="meta-label">当前文种</div>
+            <div class="meta-value" id="currentType">未生成</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">输出风格</div>
+            <div class="meta-value" id="currentTone">未生成</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">建议用途</div>
+            <div class="meta-value" id="currentUsage">内部初稿参考</div>
+          </div>
+        </div>
+
+        <article id="outputBox" class="output-box">
+          <div class="placeholder">
+            <strong>还没有生成内容。</strong>
+            <p>左侧选择文种并输入需求后，点击“生成初稿”。</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <section class="panel helper-panel">
+      <div class="helper-title">快捷示例</div>
+      <div class="chip-row">
+        <button class="chip" data-demo="通知">月度安全例会通知</button>
+        <button class="chip" data-demo="会议纪要">集中学习会议纪要</button>
+        <button class="chip" data-demo="汇报材料">季度安全管理汇报</button>
+        <button class="chip" data-demo="整改回复">检查问题整改回复</button>
+        <button class="chip" data-demo="讲话稿">领导动员讲话稿</button>
+        <button class="chip" data-demo="宣传稿">活动宣传稿</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
